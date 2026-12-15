@@ -1,0 +1,30 @@
+# Environments and generated files
+.venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+*.so
+*.o
+
+# Weights, datasets and experiment outputs
+/checkpoints/
+/works/
+/datapipeline/data/
+/datapipeline/meta/
+**/checkpoints/
+**/outputs/
+**/results/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.log
+
+# Local credentials
+.env
+.env.*
+!.env.example
+n#

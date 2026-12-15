@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "QueryFlow4D: train",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train.py",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--scene_dir",
+        "datapipeline/data/data2/controlled_dynerf/scene_000/pair_anime_person",
+        "--num_frames",
+        "4",
+        "--steps",
+        "200",
+        "--lr",
+        "1e-5",
+        "--output_dir",
+        "works/source_condition_debug"
+      ],
+      "justMyCode": true
+    },
+    {
+      "name": "QueryFlow4D: infer",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/infer.py",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--scene_dir",
+        "datapipeline/data/data2/controlled_dynerf/scene_000/pair_anime_person",
+        "--num_frames",
+        "4",
+        "--editor_checkpoint",
+        "checkpoints/tmp/queryflow_source_condition.pt",
+        "--output_dir",
+        "works/source_condition_infer"
+      ],
+      "justMyCode": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# QueryFlow4D: source-conditioned soft-mask window Flow (4D RoPE, motion temporal loss, dual CLIP-L+G, 4x FFN, 3-step Euler).
+block_depth: 6
+hidden_dim: 1024
+attention_multihead: 16
+mlp_ratio: 4
+text_dim: 2048
+sequence_length: 4
+sequence_lengths: [2, 4, 6, 8]
+infer_window_size: 8
+infer_window_stride: 4
+euler_steps: 3
+
+# Supervision weights.
+image_l1_weight: 1.0
+image_change_weight: 1.0
+image_change_threshold: 0.05
+image_lpips_weight: 0.25
+image_dssim_weight: 0.2
+mask_loss_weight: 0.2
+gs_primitive_weight: 0.1
+motion_loss_weight: 0.1
+motion_mask_weight: 0.1
+
+# Optimization (tuned for 134 4D pairs: ~75 visits/pair, ~1.5h on RTX 5880 Ada).
+lr: 0.00005
+weight_decay: 0.0001
+grad_clip: 1.0
+warmup_ratio: 0.03
+train_step: 10000
+save_interval: 2000
+random_frame_start: true
+holdout_tail_frames: 4
+random_seed: 42
+
+# Checkpoints and 4D data.
+tokengs_checkpoint: checkpoints/kubric_dyn.safetensors
+clip_checkpoint: checkpoints/clip_l.safetensors
+clip_g_checkpoint: checkpoints/clip_g.safetensors
+editor_checkpoint: checkpoints/queryflow_4d_v2.pt
+
+data4d_dirs:
+  - datapipeline/data/data1
+  - datapipeline/data/data2
